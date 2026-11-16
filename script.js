@@ -18,12 +18,12 @@ const $ = (id) => document.getElementById(id);
 
 const translations = {
   en: {
-    unnamedCourse:"Unnamed course", unknownInstructor:"Unknown", brand:"CJL Compass", heroEyebrow:"CJL course review guide", heroDescription:"Real student reviews to help you find the right direction.", courseList:"Course List", courseListHelp:"Select a course to view details and write a review", courseListBadge:"Courses & Reviews", subtitle:"Course feedback platform", search:"Search courses or instructors...", browseReviews:"Browse reviews",
+    languagePreferencesButton:"Language Preferences", languagePreferencesTitle:"Language Preferences", interfaceLanguage:"Interface Language", interfaceLanguageHelp:"Controls menus, buttons, and other website text.", courseInformationLanguage:"Course Information", courseInformationLanguageHelp:"Controls course names and instructor names only.", unnamedCourse:"Unnamed course", unknownInstructor:"Unknown", brand:"CJL Compass", loginButton:"Login", heroEyebrow:"CJL course review guide", heroDescription:"A community-built guide to Waseda CJL courses. Explore student reviews, compare workload, grading leniency and course difficulty, and share your own experience.", courseList:"Course List", courseListHelp:"Select a course to view details and write a review", courseListBadge:"Courses & Reviews", subtitle:"Course feedback platform", search:"Search courses or instructors...", browseReviews:"Browse reviews",
     filterTitle:"Filter courses", resetFilters:"Reset filters",
     allCategories:"All categories", catGrammar:"Grammar", catWrittenExpression:"Written Expression", catReadingComprehension:"Reading Comprehension", catListeningComprehension:"Listening Comprehension", catSocietyCulture:"Society and Culture", catOralExpression:"Oral Expression", catVocabulary:"Vocabulary", catBusinessJapanese:"Business Japanese", catAcademicJapanese:"Academic Japanese", catZeroBeginners:"Japanese for 'Zero' Beginners", catKanji:"Skill-based Japanese(Kanji)", catConversation:"Skill-based Japanese(Conversation)", catNihongo:"Nihongo", catComprehensiveJapanese:"Comprehensive Japanese",
     instructor:"Instructor", noResults:"No matching courses found.", noReviews:"No reviews yet", firstReview:"No reviews yet. Be the first to review this course.",
-    reviews:"Reviews", back:"← Back to courses", workload:"Workload", easiness:"Grading leniency", easinessDefinition:"How leniently the instructor grades", perceivedDifficulty:"Level", level:"Level", anonymousLabel:"Publish anonymously", anonymousHelp:"Your email and account identity will not be shown with this review.", anonymousName:"Anonymous", levelHint:"Choose based on your experience · 1–8", workloadMin:"Very light", workloadMax:"Very heavy", easinessMin:"Very difficult", easinessMax:"Very easy", shareExperience:"Share your experience", shareExperienceHelp:"Specific details are more helpful to other students", anonymousDefault:"Enabled by default", profile:"Profile", nickname:"Nickname", nicknamePlaceholder:"Enter a nickname", saveNickname:"Save nickname", nicknameHelp:"This name appears on reviews that are not anonymous.", myReviews:"My reviews", editReview:"Edit review", noMyReviews:"You have not written any reviews yet.", saveChanges:"Save changes", editMode:"Editing your review", nicknameSaved:"Nickname saved.", nicknameError:"Could not save nickname. Check database permissions.", reviewUpdated:"Review updated.", reviewUpdateError:"Could not update review. Check database permissions.",
-    workloadScale:"1 = light · 10 = heavy", easinessScale:"1 = difficult · 10 = easy", difficultyScale:"1 = very easy · 8 = extremely difficult", comment:"Comment",
+    reviews:"Reviews", back:"← Back to courses", addReview:"Add a review", reviewEditorTitle:"Write a course review", backToCourseDetails:"← Back to course details", workload:"Workload", easiness:"Grading leniency", easinessDefinition:"How leniently the instructor grades", perceivedDifficulty:"Level", level:"Level", anonymousLabel:"Publish anonymously", anonymousHelp:"Your email and account identity will not be shown with this review.", anonymousName:"Anonymous", levelHint:"Choose based on your experience · 1–8", workloadMin:"Very light", workloadMax:"Very heavy", easinessMin:"Very difficult", easinessMax:"Very easy", shareExperience:"Share your experience", shareExperienceHelp:"Specific details are more helpful to other students", anonymousDefault:"Enabled by default", profile:"Profile", nickname:"Nickname", nicknamePlaceholder:"Enter a nickname", saveNickname:"Save nickname", nicknameHelp:"This name appears on reviews that are not anonymous.", myReviews:"My reviews", editReview:"Edit review", noMyReviews:"You have not written any reviews yet.", saveChanges:"Save changes", editMode:"Editing your review", nicknameSaved:"Nickname saved.", nicknameError:"Could not save nickname. Check database permissions.", reviewUpdated:"Review updated.", reviewUpdateError:"Could not update review. Check database permissions.",
+    workloadScale:"1 = light · 10 = heavy", easinessScale:"1 = difficult · 10 = easy", difficultyScale:"1 = very easy · 8 = very difficult", comment:"Comment",
     commentPlaceholder:"Share your experience (optional)", veryLight:"1 — Very light", light:"2 — Light", moderate:"3 — Moderate", heavy:"4 — Heavy", veryHeavy:"5 — Very heavy",
     veryDifficult:"1 — Very difficult", difficult:"2 — Difficult", easy:"4 — Easy", veryEasy:"5 — Very easy", veryLow:"1 — Very low", low:"2 — Low", average:"3 — Average", high:"4 — High", veryHigh:"5 — Very high",
     submit:"Submit review", noRatings:"No reviews yet", ratingSummary:"Level", reviewSingular:"review", reviewPlural:"reviews",
@@ -37,15 +37,14 @@ const translations = {
     sendCodeError:"Could not send the code. Check the email settings and try again.", verifyCodeError:"That code is invalid or expired. Request a new code.",
     signedOut:"You have signed out.", signOutError:"Could not sign out. Please try again.", otpPrompt:"Enter the code from your email.",
     duplicateReview:"This account already has a review for this course.", reviewDate:"Submitted", like:"Like", liked:"Liked", loginToLike:"Sign in to like reviews.", likeError:"Could not update like. Please try again.", genericError:"Something went wrong. Please try again.",
-    developerLogin:"Developer login (demo testing)", developerLoginHelp:"Use a test account created in Supabase Dashboard. This does not bypass database security.", developerEmail:"Test account email", developerPassword:"Password", developerSignIn:"Sign in with test account", developerLoginError:"Test login failed. Check the email and password, and confirm the user exists in Supabase."
   },
   zh: {
-    unnamedCourse:"未命名课程", unknownInstructor:"未知", brand:"CJL Compass", heroEyebrow:"CJL院系课程评价指南", heroDescription:"真实的课程评价，帮你找到更适合的学习方向。", courseList:"课程列表", courseListHelp:"选择课程查看详情并撰写评价", courseListBadge:"课程与评价", subtitle:"课程反馈平台", search:"搜索课程名称或教员姓名……", browseReviews:"浏览评价",
+    languagePreferencesButton:"语言偏好设置", languagePreferencesTitle:"语言偏好设置", interfaceLanguage:"界面语言", interfaceLanguageHelp:"控制网站菜单、按钮及其他界面文字。", courseInformationLanguage:"课程信息语言", courseInformationLanguageHelp:"仅控制课程名称和教员姓名的显示语言。", unnamedCourse:"未命名课程", unknownInstructor:"未知", brand:"CJL Compass", loginButton:"登录", heroEyebrow:"CJL院系课程评价指南", heroDescription:"面向早稻田大学CJL课程的学生评价指南。浏览真实课程评价，比较课程工作量、给分宽松度与体感难度，也可以分享自己的修课体验。", courseList:"课程列表", courseListHelp:"选择课程查看详情并撰写评价", courseListBadge:"课程与评价", subtitle:"课程反馈平台", search:"搜索课程名称或教员姓名……", browseReviews:"浏览评价",
     filterTitle:"筛选条件", resetFilters:"重置筛选",
     allCategories:"所有类别", catGrammar:"语法", catWrittenExpression:"书面表达", catReadingComprehension:"阅读理解", catListeningComprehension:"听力理解", catSocietyCulture:"社会与文化", catOralExpression:"口语表达", catVocabulary:"词汇", catBusinessJapanese:"商务日语", catAcademicJapanese:"学术日语", catZeroBeginners:"日语零基础入门", catKanji:"专项日语（汉字）", catConversation:"专项日语（会话）", catNihongo:"日本语（Nihongo）", catComprehensiveJapanese:"综合日语",
     instructor:"教员", noResults:"没有找到符合条件的课程。", noReviews:"暂无评价", firstReview:"暂无评价，成为第一个评价这门课程的人吧。",
-    reviews:"课程评价", back:"← 返回课程列表", workload:"工作量", easiness:"给分宽松度", easinessDefinition:"教员给分松不松", perceivedDifficulty:"Level", level:"Level", anonymousLabel:"以匿名方式公开", anonymousHelp:"公开评价时不显示你的邮箱或账号身份。", anonymousName:"匿名用户", levelHint:"根据你的体感选择 1–8", workloadMin:"超少", workloadMax:"超多", easinessMin:"超严苛", easinessMax:"超容易", shareExperience:"分享课程心得", shareExperienceHelp:"内容越具体，对其他同学越有帮助", anonymousDefault:"默认开启", profile:"个人主页", nickname:"昵称", nicknamePlaceholder:"请输入昵称", saveNickname:"保存昵称", nicknameHelp:"该昵称会显示在你未匿名公开的评价中。", myReviews:"我写过的评价", editReview:"编辑评价", noMyReviews:"你还没有写过评价。", saveChanges:"保存修改", editMode:"正在编辑你的评价", nicknameSaved:"昵称已保存。", nicknameError:"昵称保存失败，请检查数据库权限。", reviewUpdated:"评价已更新。", reviewUpdateError:"评价更新失败，请检查数据库权限。",
-    workloadScale:"1 = 工作量很轻 · 10 = 工作量很重", easinessScale:"1 = 很难 · 10 = 很容易", difficultyScale:"1 = 体感非常简单 · 8 = 体感非常困难", comment:"评论",
+    reviews:"课程评价", back:"← 返回课程列表", addReview:"添加课程评价", reviewEditorTitle:"撰写课程评价", backToCourseDetails:"← 返回课程详情", workload:"工作量", easiness:"给分宽松度", easinessDefinition:"教员给分松不松", perceivedDifficulty:"体感难度", level:"体感难度", anonymousLabel:"以匿名方式公开", anonymousHelp:"公开评价时不显示你的邮箱或账号身份。", anonymousName:"匿名用户", levelHint:"根据你的体感选择 1–8", workloadMin:"超少", workloadMax:"超多", easinessMin:"超严苛", easinessMax:"超容易", shareExperience:"分享课程心得", shareExperienceHelp:"内容越具体，对其他同学越有帮助", anonymousDefault:"默认开启", profile:"个人主页", nickname:"昵称", nicknamePlaceholder:"请输入昵称", saveNickname:"保存昵称", nicknameHelp:"该昵称会显示在你未匿名公开的评价中。", myReviews:"我写过的评价", editReview:"编辑评价", noMyReviews:"你还没有写过评价。", saveChanges:"保存修改", editMode:"正在编辑你的评价", nicknameSaved:"昵称已保存。", nicknameError:"昵称保存失败，请检查数据库权限。", reviewUpdated:"评价已更新。", reviewUpdateError:"评价更新失败，请检查数据库权限。",
+    workloadScale:"1 = 很轻 · 10 = 很重", easinessScale:"1 = 很难 · 10 = 很容易", difficultyScale:"1 = 简单 · 8 = 困难", comment:"评论",
     commentPlaceholder:"分享你的课程体验（选填）", veryLight:"1 — 非常轻松", light:"2 — 轻松", moderate:"3 — 适中", heavy:"4 — 较重", veryHeavy:"5 — 非常重",
     veryDifficult:"1 — 非常困难", difficult:"2 — 困难", easy:"4 — 容易", veryEasy:"5 — 非常容易", veryLow:"1 — 非常低", low:"2 — 低", average:"3 — 一般", high:"4 — 高", veryHigh:"5 — 非常高",
     submit:"提交评价", noRatings:"暂无评价", ratingSummary:"Level", reviewSingular:"条评价", reviewPlural:"条评价",
@@ -59,11 +58,11 @@ const translations = {
     sendCodeError:"验证码发送失败，请检查邮箱设置后重试。", verifyCodeError:"验证码无效或已过期，请重新获取验证码。",
     signedOut:"已退出登录。", signOutError:"退出登录失败，请重试。", otpPrompt:"请输入邮件中的验证码。",
     duplicateReview:"当前账号已经评价过这门课程。", reviewDate:"提交时间", like:"点赞", liked:"已点赞", loginToLike:"请先登录后再点赞。", likeError:"点赞失败，请重试。", genericError:"发生错误，请重试。",
-    developerLogin:"开发者登录（Demo 测试）", developerLoginHelp:"请使用在 Supabase Dashboard 中创建的测试账号。此入口不会绕过数据库安全策略。", developerEmail:"测试账号邮箱", developerPassword:"密码", developerSignIn:"使用测试账号登录", developerLoginError:"测试账号登录失败。请检查邮箱和密码，并确认该用户已在 Supabase 中创建。"
   }
 };
 
-let currentLanguage = localStorage.getItem("course-review-language") || "en";
+let currentLanguage = localStorage.getItem("interface-language") || localStorage.getItem("course-review-language") || "en";
+let courseInformationLanguage = localStorage.getItem("course-information-language") || "en";
 let courses = [];
 let reviews = [];
 let currentCourse = null;
@@ -85,11 +84,58 @@ function applyLanguage() {
     element.placeholder = t(element.dataset.i18nPlaceholder);
   });
   document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => { element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel)); });
-  $("languageToggle").textContent = currentLanguage === "en" ? "中文" : "English";
-  $("languageToggle").setAttribute("aria-label", currentLanguage === "en" ? "Switch to Chinese" : "切换到英文");
+  const preferencesButton = $("languagePreferencesButton");
+  if (preferencesButton) preferencesButton.textContent = t("languagePreferencesButton");
+  syncLanguagePreferenceControls();
   renderCourses();
   if (currentCourse) renderCourseDetails();
   updateAuthUI();
+}
+
+function syncLanguagePreferenceControls() {
+  const interfaceSelect = $("interfaceLanguageSelect");
+  const courseSelect = $("courseInformationLanguageSelect");
+  if (interfaceSelect) interfaceSelect.value = currentLanguage;
+  if (courseSelect) courseSelect.value = courseInformationLanguage;
+}
+function openLanguagePreferences() {
+  const modal = $("languagePreferencesModal");
+  if (!modal) return;
+  syncLanguagePreferenceControls();
+  modal.classList.remove("hidden");
+  modal.setAttribute("aria-hidden", "false");
+  document.body.classList.add("language-preferences-open");
+}
+function closeLanguagePreferences() {
+  const modal = $("languagePreferencesModal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("language-preferences-open");
+}
+function courseField(course, englishField, japaneseField, fallback) {
+  const preferred = courseInformationLanguage === "ja" ? course?.[japaneseField] : course?.[englishField];
+  const alternate = courseInformationLanguage === "ja" ? course?.[englishField] : course?.[japaneseField];
+  return { main: String(preferred || alternate || fallback || ""), secondary: preferred && alternate ? String(alternate) : "" };
+}
+function courseNameFields(course) { return courseField(course, "Course Name", "Japanese course name", t("unnamedCourse")); }
+function instructorFields(course) { return courseField(course, "Instructor", "Japanese instructor", t("unknownInstructor")); }
+function bindLanguagePreferences() {
+  $("languagePreferencesButton")?.addEventListener("click", openLanguagePreferences);
+  $("closeLanguagePreferences")?.addEventListener("click", closeLanguagePreferences);
+  $("languagePreferencesModal")?.addEventListener("click", (event) => { if (event.target === $("languagePreferencesModal")) closeLanguagePreferences(); });
+  $("interfaceLanguageSelect")?.addEventListener("change", (event) => {
+    currentLanguage = event.target.value;
+    localStorage.setItem("interface-language", currentLanguage);
+    localStorage.setItem("course-review-language", currentLanguage);
+    applyLanguage();
+  });
+  $("courseInformationLanguageSelect")?.addEventListener("change", (event) => {
+    courseInformationLanguage = event.target.value;
+    localStorage.setItem("course-information-language", courseInformationLanguage);
+    renderCourses();
+    if (currentCourse) renderCourseDetails();
+  });
 }
 
 function courseKey(course) {
@@ -244,8 +290,7 @@ function getVisibleCourses() {
     easiness: [Number($("easinessMinFilter").value), Number($("easinessMaxFilter").value)]
   };
   return courses.filter((course) => {
-    const matchesSearch = String(course["Course Name"] ?? "").toLowerCase().includes(query) ||
-      String(course["Instructor"] ?? "").toLowerCase().includes(query);
+    const matchesSearch = [course["Course Name"], course["Japanese course name"], course["Instructor"], course["Japanese instructor"]].some((value) => String(value ?? "").toLowerCase().includes(query));
     const matchesCategory = !selectedCategory || normalizeCategory(getCourseCategory(course)) === normalizeCategory(selectedCategory);
     if (!matchesSearch || !matchesCategory) return false;
     const courseReviews = getCourseReviews(course);
@@ -303,9 +348,9 @@ function renderCourses() {
     card.className = "course-card";
     card.addEventListener("click", () => openCourse(course));
     const name = document.createElement("h3");
-    name.textContent = course["Course Name"] ?? t("unnamedCourse");
+    name.textContent = courseNameFields(course).main;
     const instructor = document.createElement("p");
-    instructor.textContent = `${t("instructor")}: ${course["Instructor"] ?? t("unknownInstructor")}`;
+    instructor.textContent = `${t("instructor")}: ${instructorFields(course).main}`;
     const courseReviews = getCourseReviews(course);
     const ratings = document.createElement("div");
     ratings.className = "course-card-ratings";
@@ -337,20 +382,59 @@ function renderCourses() {
 }
 function openCourse(course) {
   currentCourse = course;
-  $("detailCourseName").textContent = course["Course Name"] ?? t("unnamedCourse");
-  $("detailInstructor").textContent = `${t("instructor")}: ${course["Instructor"] ?? t("unknownInstructor")}`;
+  showCourseOverview();
   renderCourseDetails();
   $("courseDetails").classList.remove("hidden");
   document.body.classList.add("modal-open");
   $("backButton").focus();
 }
+function showCourseOverview() {
+  $("courseOverviewPanel").classList.remove("hidden");
+  $("reviewEditorPanel").classList.add("hidden");
+  editingReviewId = null;
+}
+function showReviewEditor(review = null) {
+  if (!currentCourse) return;
+  $("courseOverviewPanel").classList.add("hidden");
+  $("reviewEditorPanel").classList.remove("hidden");
+  $("reviewAccessMessage").classList.add("hidden");
+  $("reviewForm").reset();
+  editingReviewId = review ? review.id : null;
+  if (review) {
+    $("workloadInput").value = String(review.workload); $("easinessInput").value = String(review.easiness); $("perceivedDifficultyInput").value = String(review.level);
+    $("workloadSlider").value = String(review.workload); $("workloadValue").textContent = String(review.workload);
+    $("easinessSlider").value = String(review.easiness); $("easinessValue").textContent = String(review.easiness);
+    document.querySelectorAll(".level-button").forEach((button) => { const active = button.dataset.level === String(review.level); button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active)); });
+    $("commentInput").value = review.comment || ""; $("anonymousInput").checked = Boolean(review.is_anonymous);
+  }
+  $("submitReviewButton").textContent = t(review ? "saveChanges" : "submit");
+  $("submitReviewButton").disabled = false;
+  $("commentInput").focus();
+}
 function closeCourse() {
   $("courseDetails").classList.add("hidden");
   document.body.classList.remove("modal-open");
   currentCourse = null;
+  editingReviewId = null;
 }
 function renderCourseDetails() {
   if (!currentCourse) return;
+  const nameFields = courseNameFields(currentCourse);
+  const instructorNameFields = instructorFields(currentCourse);
+  $("detailCourseName").textContent = nameFields.main;
+  $("detailCourseNameSecondary").textContent = nameFields.secondary;
+  $("detailCourseNameSecondary").classList.toggle("hidden", !nameFields.secondary);
+  const instructorLine = $("detailInstructor");
+  instructorLine.replaceChildren();
+  const instructorLabel = document.createElement("span");
+  instructorLabel.textContent = `${t("instructor")}: ${instructorNameFields.main}`;
+  instructorLine.appendChild(instructorLabel);
+  if (instructorNameFields.secondary) {
+    const secondaryInstructor = document.createElement("span");
+    secondaryInstructor.className = "instructor-secondary-name";
+    secondaryInstructor.textContent = instructorNameFields.secondary;
+    instructorLine.appendChild(secondaryInstructor);
+  }
   const courseReviews = getCourseReviews(currentCourse);
   $("detailWorkload").textContent = average(courseReviews, "workload") ?? "—";
   $("detailEasiness").textContent = average(courseReviews, "easiness") ?? "—";
@@ -403,7 +487,7 @@ function renderCourseDetails() {
   }
 
   const ownReview = myReviewForCourse(currentCourse);
-  $("reviewForm").classList.toggle("hidden", !currentUser || (Boolean(ownReview) && !editingReviewId));
+  $("addReviewButton").classList.toggle("hidden", Boolean(ownReview));
   if (!currentUser) {
     $("reviewAccessMessage").textContent = t("loginRequired");
     $("reviewAccessMessage").classList.remove("hidden");
@@ -421,6 +505,8 @@ function updateAuthUI() {
   $("signedInView").classList.toggle("hidden", !signedIn);
   $("signedInEmail").textContent = currentUser?.email || "";
   $("profileButton").classList.toggle("hidden", !signedIn);
+  $("loginOpenButton").classList.toggle("hidden", signedIn);
+  if (signedIn) closeLoginModal();
   if (currentCourse) renderCourseDetails();
 }
 
@@ -430,6 +516,24 @@ function isAllowedEmail(email) {
   const domain = parts[1];
   return ALLOWED_EMAIL_DOMAINS.some((allowed) => domain === allowed || domain.endsWith("." + allowed));
 }
+
+function openLoginModal() {
+  $("loginModal").classList.remove("hidden");
+  document.body.classList.add("login-modal-open");
+  window.setTimeout(() => $("emailInput")?.focus(), 0);
+}
+function closeLoginModal() {
+  $("loginModal").classList.add("hidden");
+  document.body.classList.remove("login-modal-open");
+}
+$("loginOpenButton").addEventListener("click", openLoginModal);
+$("loginCloseButton").addEventListener("click", closeLoginModal);
+$("loginModal").addEventListener("click", (event) => {
+  if (event.target.matches("[data-close-login]")) closeLoginModal();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && !$("loginModal").classList.contains("hidden")) closeLoginModal();
+});
 
 $("sendCodeForm").addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -463,28 +567,6 @@ $("sendCodeForm").addEventListener("submit", async (event) => {
   }
 });
 
-$("developerLoginForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const email = $("developerEmailInput").value.trim().toLowerCase();
-  const password = $("developerPasswordInput").value;
-  const message = $("developerAuthMessage");
-  message.textContent = "";
-  $("developerLoginButton").disabled = true;
-  try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-    if (error) throw error;
-    currentUser = data.user || data.session?.user || null;
-    message.textContent = "";
-    $("developerPasswordInput").value = "";
-    updateAuthUI();
-    await loadReviews();
-  } catch (error) {
-    console.error("Developer test login failed:", error);
-    message.textContent = t("developerLoginError");
-  } finally {
-    $("developerLoginButton").disabled = false;
-  }
-});
 
 $("signOutButton").addEventListener("click", async () => {
   const { error } = await supabaseClient.auth.signOut();
@@ -545,6 +627,7 @@ $("reviewForm").addEventListener("submit", async (event) => {
     $("reviewForm").reset();
     await loadReviews();
     if (wasEditing) { closeCourse(); renderMyReviews(); }
+    else { showCourseOverview(); }
     renderCourseDetails();
     renderCourses();
     alert(wasEditing ? t("reviewUpdated") : t("reviewSaved"));
@@ -619,15 +702,9 @@ function startEditingReview(review) {
   currentCourse = courses.find((item) => courseKey(item) === String(review.course_id));
   if (!currentCourse) return;
   closeProfile();
-  editingReviewId = review.id;
   $("courseDetails").classList.remove("hidden"); document.body.classList.add("modal-open");
   renderCourseDetails();
-  $("reviewForm").classList.remove("hidden"); $("reviewAccessMessage").classList.add("hidden");
-  $("workloadInput").value = String(review.workload); $("easinessInput").value = String(review.easiness); $("perceivedDifficultyInput").value = String(review.level);
-  $("workloadSlider").value = String(review.workload); $("workloadValue").textContent = String(review.workload);
-  $("easinessSlider").value = String(review.easiness); $("easinessValue").textContent = String(review.easiness);
-  document.querySelectorAll(".level-button").forEach((button) => { const active = button.dataset.level === String(review.level); button.classList.toggle("active", active); button.setAttribute("aria-pressed", String(active)); });
-  $("commentInput").value = review.comment || ""; $("anonymousInput").checked = Boolean(review.is_anonymous); $("submitReviewButton").textContent = t("saveChanges");
+  showReviewEditor(review);
   window.scrollTo({top:0, behavior:"smooth"});
 }
 $("profileButton").addEventListener("click", openProfile);
@@ -673,11 +750,12 @@ $("resetFiltersButton").addEventListener("click", () => {
 });
 updateFilterLabels();
 $("backButton").addEventListener("click", closeCourse);
-$("languageToggle").addEventListener("click", () => {
-  currentLanguage = currentLanguage === "en" ? "zh" : "en";
-  localStorage.setItem("course-review-language", currentLanguage);
-  applyLanguage();
+$("addReviewButton").addEventListener("click", () => {
+  if (!currentUser) { openLoginModal(); return; }
+  if (myReviewForCourse(currentCourse)) { alert(t("alreadyReviewed")); return; }
+  showReviewEditor();
 });
+$("editorBackButton").addEventListener("click", () => { showCourseOverview(); renderCourseDetails(); });
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && currentCourse) closeCourse();
 });
@@ -694,6 +772,7 @@ supabaseClient.auth.onAuthStateChange((_event, session) => {
 });
 
 async function init() {
+  bindLanguagePreferences();
   applyLanguage();
   const { data: { session } } = await supabaseClient.auth.getSession();
   currentUser = session?.user || null;

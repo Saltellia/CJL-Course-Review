@@ -15,9 +15,9 @@
       <a class="compass-brand" href="index.html" aria-label="CJL Compass" data-i18n-aria-label="brand"><span class="brand-compass">✥</span><span>CJL Compass</span></a>
       <nav class="compass-nav">
         <a class="page-switch-link" href="reviews.html" data-i18n="browseReviews">浏览评价</a>
-        <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch language">English</button>
+        <button id="languagePreferencesButton" class="language-toggle" type="button" data-i18n="languagePreferencesButton">Language Preferences</button>
+        <button id="loginOpenButton" class="login-open-button" type="button" data-i18n="loginButton">Login</button>
         <button id="profileButton" class="profile-button hidden" type="button" data-i18n="profile">个人主页</button>
-        <span class="nav-avatar" aria-hidden="true">♟</span>
       </nav>
     </header>
     <section class="compass-hero">
@@ -26,40 +26,35 @@
           <p class="eyebrow" data-i18n="heroEyebrow">Waseda course review guide</p>
           <h1>CJL Compass</h1>
           <p class="hero-tagline">Find your course. Find your way.</p>
-          <p class="hero-description" data-i18n="heroDescription">Real student reviews to help you find the right direction.</p>
+          <p class="hero-description" data-i18n="heroDescription">A community-built guide to Waseda CJL courses. Explore student reviews, compare workload, grading leniency and course difficulty, and share your own experience.</p>
           <label class="hero-search" for="searchInput"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Search courses or instructors" aria-label="Search courses or instructors" data-i18n-placeholder="search"><span class="hero-search-arrow" aria-hidden="true">→</span></label>
         </div>
-        <div class="hero-compass" aria-hidden="true"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><span class="compass-needle">✥</span></div></div>
+                <div class="hero-compass" aria-hidden="true"><div class="compass-ring"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><span class="compass-needle">✥</span></div></div>
       </div>
     </section>
-    <main class="main">
-      <section id="authPanel" class="auth-panel" aria-live="polite">
-        <div id="signedOutView">
-          <h2 data-i18n="loginTitle">Student login</h2>
-          <p data-i18n="loginDescription">Enter your Waseda email and click the sign-in link sent to your inbox.</p>
-          <form id="sendCodeForm" class="auth-form">
-            <label for="emailInput" data-i18n="emailLabel">Waseda email</label>
-            <input id="emailInput" type="email" autocomplete="email" required placeholder="name@waseda.jp">
-            <button id="sendCodeButton" type="submit" class="primary-button" data-i18n="sendCode">Send sign-in link</button>
-          </form>
-<p id="authMessage" class="notice" role="status"></p>
-        </div>
-        <details id="developerLoginPanel" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line);">
-          <summary data-i18n="developerLogin" style="cursor:pointer;font-weight:600;">Developer login (demo testing)</summary>
-          <p data-i18n="developerLoginHelp">Use a test account created in Supabase Dashboard. This does not bypass database security.</p>
-          <form id="developerLoginForm" class="auth-form">
-            <label for="developerEmailInput" data-i18n="developerEmail">Test account email</label>
-            <input id="developerEmailInput" type="email" autocomplete="username" required placeholder="test@example.com">
-            <label for="developerPasswordInput" data-i18n="developerPassword">Password</label>
-            <input id="developerPasswordInput" type="password" autocomplete="current-password" required>
-            <button id="developerLoginButton" type="submit" class="secondary-button" data-i18n="developerSignIn">Sign in with test account</button>
-          </form>
-          <p id="developerAuthMessage" class="notice" role="status"></p>
-        </details>
-        <div id="signedInView" class="hidden">
-          <p><span data-i18n="signedInAs">Signed in as</span> <strong id="signedInEmail"></strong></p>
+    <div id="loginModal" class="login-modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="login-modal-backdrop" data-close-login></div>
+      <section class="login-modal-card">
+        <button id="loginCloseButton" class="login-modal-close" type="button" aria-label="Close login">×</button>
+        <h2 id="loginModalTitle" data-i18n="loginTitle">Student login</h2>
+        <p data-i18n="loginDescription">Enter your Waseda email and click the sign-in link sent to your inbox.</p>
+        <div id="authPanel" class="auth-panel" aria-live="polite">
+          <div id="signedOutView">
+            <form id="sendCodeForm" class="auth-form">
+              <label for="emailInput" data-i18n="emailLabel">Waseda email</label>
+              <input id="emailInput" type="email" autocomplete="email" required placeholder="name@waseda.jp">
+              <button id="sendCodeButton" type="submit" class="primary-button" data-i18n="sendCode">Send sign-in link</button>
+            </form>
+            <p id="authMessage" class="notice" role="status"></p>
+          </div>
+          <div id="signedInView" class="hidden">
+            <p><span data-i18n="signedInAs">Signed in as</span> <strong id="signedInEmail"></strong></p>
+          </div>
         </div>
       </section>
+    </div>
+    <main class="main">
+
 
 
       <section id="profilePanel" class="profile-panel hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
@@ -127,8 +122,11 @@
         </section>
       </div>
       <section id="courseDetails" class="details hidden">
-        <button id="backButton" class="back-button" type="button" data-i18n="back">← Back to courses</button>
+        <div id="courseOverviewPanel" class="course-overview-panel">
+        <button id="backButton" class="back-button course-modal-back" type="button" data-i18n="back">← Back to courses</button>
+        <div class="course-overview-scroll">
         <h2 id="detailCourseName"></h2>
+        <p id="detailCourseNameSecondary" class="course-secondary-name hidden"></p>
         <p id="detailInstructor" class="muted"></p>
         <div class="rating-grid">
           <div class="rating-box"><span class="rating-label" data-i18n="workload">Workload</span><strong id="detailWorkload">—</strong><span class="muted" data-i18n="workloadScale">1 = light · 10 = heavy</span></div>
@@ -138,7 +136,17 @@
         <h3 data-i18n="reviews">Reviews</h3>
         <div id="reviewList" class="review-list"></div>
         <section id="reviewAccessMessage" class="review-access-message"></section>
-        <form id="reviewForm" class="review-form redesigned-form hidden">
+        </div>
+        <div class="course-modal-footer">
+          <button id="addReviewButton" class="primary-button add-review-button" type="button" data-i18n="addReview">Add a review</button>
+        </div>
+        </div>
+        <section id="reviewEditorPanel" class="review-editor-panel hidden">
+          <div class="review-editor-header">
+            <button id="editorBackButton" class="back-button" type="button" data-i18n="backToCourseDetails">← Back to course details</button>
+            <h2 data-i18n="reviewEditorTitle">Write a course review</h2>
+          </div>
+        <form id="reviewForm" class="review-form redesigned-form">
           <section class="level-picker">
             <div class="level-heading"><strong><span data-i18n="level">Level</span></strong><span data-i18n="levelHint">Choose based on your experience · 1–8</span></div>
             <div class="level-buttons" role="group" aria-label="Level rating">
@@ -172,8 +180,27 @@
           <button id="submitReviewButton" type="submit" class="primary-button" data-i18n="submit">Submit review</button>
           <p class="notice" data-i18n="oneReviewRule">Each signed-in account can submit one review per course.</p>
         </form>
+        </section>
       </section>
     </main>
   </div>
+
+  <div id="languagePreferencesModal" class="language-preferences-overlay hidden" aria-hidden="true">
+    <section class="language-preferences-dialog" role="dialog" aria-modal="true" aria-labelledby="languagePreferencesTitle">
+      <button id="closeLanguagePreferences" class="language-preferences-close" type="button" aria-label="Close">×</button>
+      <h2 id="languagePreferencesTitle" data-i18n="languagePreferencesTitle">Language Preferences</h2>
+      <div class="language-preference-field">
+        <label for="interfaceLanguageSelect" data-i18n="interfaceLanguage">Interface Language</label>
+        <select id="interfaceLanguageSelect"><option value="en">English</option><option value="zh">中文</option></select>
+        <p data-i18n="interfaceLanguageHelp">Controls menus, buttons, and other website text.</p>
+      </div>
+      <div class="language-preference-field">
+        <label for="courseInformationLanguageSelect" data-i18n="courseInformationLanguage">Course Information</label>
+        <select id="courseInformationLanguageSelect"><option value="en">English</option><option value="ja">日本語</option></select>
+        <p data-i18n="courseInformationLanguageHelp">Controls course names and instructor names only.</p>
+      </div>
+    </section>
+  </div>
+
 </body>
 </html>

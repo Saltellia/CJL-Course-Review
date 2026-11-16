@@ -6,13 +6,14 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
 const $ = (id) => document.getElementById(id);
 const copy = {
   zh: {
-    backToCourses:"课程评价与提交", about:"关于我们", heroEyebrow:"早稻田大学课程评价指南", heroDescription:"真实的课程评价，帮你找到更适合的学习方向。", searchPlaceholder:"搜索课程或教员名称（支持模糊搜索）", filterTitle:"筛选条件", level:"Level", workload:"工作量", easiness:"给分宽松度", veryLight:"超少", veryHeavy:"超多", veryStrict:"超严苛", veryEasy:"超容易", category:"课程类别", allCategories:"所有类别", resetFilters:"重置筛选", allReviews:"课程评价", viewOnly:"仅浏览", loading:"正在加载评价…", reviewCount:(n)=>`共 ${n} 条评价`, noResults:"没有找到符合条件的评价。请尝试调整筛选范围。", loadError:"评价加载失败。请检查 Supabase reviews 表的 SELECT 权限与 RLS 策略。", workloadLabel:"工作量", easinessLabel:"给分宽松度", levelLabel:"Level", reviewTag:"评价", courseFallback:"课程", studentFallback:"学生", anonymous:"匿名用户", submitted:"发布于", instructor:"教员", footerNote:"课程信息仅供选课参考，请结合个人情况判断。", searchButton:"搜索", reviewPages:"评价分页", sortLabel:"排序", sortHot:"按热度排序", sortTime:"按时间排序", like:"点赞", liked:"已点赞", loginToLike:"请登录后点赞", likeError:"点赞操作失败，请重试"
+    languagePreferencesButton:"语言偏好设置", languagePreferencesTitle:"语言偏好设置", interfaceLanguage:"界面语言", interfaceLanguageHelp:"控制网站菜单、按钮及其他界面文字。", courseInformationLanguage:"课程信息语言", courseInformationLanguageHelp:"仅控制课程名称和教员姓名的显示语言。", backToCourses:"课程评价与提交", about:"关于我们", heroEyebrow:"早稻田大学课程评价指南", heroDescription:"真实的课程评价，帮你找到更适合的学习方向。", searchPlaceholder:"搜索课程或教员名称（支持模糊搜索）", filterTitle:"筛选条件", level:"Level", workload:"工作量", easiness:"给分宽松度", veryLight:"超少", veryHeavy:"超多", veryStrict:"超严苛", veryEasy:"超容易", category:"课程类别", allCategories:"所有类别", resetFilters:"重置筛选", allReviews:"课程评价", viewOnly:"仅浏览", loading:"正在加载评价…", reviewCount:(n)=>`共 ${n} 条评价`, noResults:"没有找到符合条件的评价。请尝试调整筛选范围。", loadError:"评价加载失败。请检查 Supabase reviews 表的 SELECT 权限与 RLS 策略。", workloadLabel:"工作量", easinessLabel:"给分宽松度", levelLabel:"Level", reviewTag:"评价", courseFallback:"课程", studentFallback:"学生", anonymous:"匿名用户", submitted:"发布于", instructor:"教员", footerNote:"课程信息仅供选课参考，请结合个人情况判断。", searchButton:"搜索", reviewPages:"评价分页", sortLabel:"排序", sortHot:"按热度排序", sortTime:"按时间排序", like:"点赞", liked:"已点赞", loginToLike:"请登录后点赞", likeError:"点赞操作失败，请重试"
   },
   en: {
-    backToCourses:"Course ratings & submit", about:"About", heroEyebrow:"Waseda course review guide", heroDescription:"Real student reviews to help you find the right direction.", searchPlaceholder:"Search courses or instructors", filterTitle:"Filters", level:"Level", workload:"Workload", easiness:"Grading leniency", veryLight:"Light", veryHeavy:"Heavy", veryStrict:"Strict", veryEasy:"Lenient", category:"Course category", allCategories:"All categories", resetFilters:"Reset filters", allReviews:"Course reviews", viewOnly:"View only", loading:"Loading reviews…", reviewCount:(n)=>`${n} reviews`, noResults:"No reviews match these filters. Try broadening your range.", loadError:"Could not load reviews. Check SELECT permissions and RLS policies on the Supabase reviews table.", workloadLabel:"Workload", easinessLabel:"Grading leniency", levelLabel:"Level", reviewTag:"Review", courseFallback:"Course", studentFallback:"Student", anonymous:"Anonymous", submitted:"Posted", instructor:"Instructor", footerNote:"Course reviews are a guide only; consider your own learning needs.", searchButton:"Search", reviewPages:"Review pages", sortLabel:"Sort", sortHot:"Most popular", sortTime:"Newest first", like:"Like", liked:"Liked", loginToLike:"Sign in to like a review", likeError:"Could not update like. Please try again."
+    languagePreferencesButton:"Language Preferences", languagePreferencesTitle:"Language Preferences", interfaceLanguage:"Interface Language", interfaceLanguageHelp:"Controls menus, buttons, and other website text.", courseInformationLanguage:"Course Information", courseInformationLanguageHelp:"Controls course names and instructor names only.", backToCourses:"Course ratings & submit", about:"About", heroEyebrow:"Waseda course review guide", heroDescription:"Real student reviews to help you find the right direction.", searchPlaceholder:"Search courses or instructors", filterTitle:"Filters", level:"Level", workload:"Workload", easiness:"Grading leniency", veryLight:"Light", veryHeavy:"Heavy", veryStrict:"Strict", veryEasy:"Lenient", category:"Course category", allCategories:"All categories", resetFilters:"Reset filters", allReviews:"Course reviews", viewOnly:"View only", loading:"Loading reviews…", reviewCount:(n)=>`${n} reviews`, noResults:"No reviews match these filters. Try broadening your range.", loadError:"Could not load reviews. Check SELECT permissions and RLS policies on the Supabase reviews table.", workloadLabel:"Workload", easinessLabel:"Grading leniency", levelLabel:"Level", reviewTag:"Review", courseFallback:"Course", studentFallback:"Student", anonymous:"Anonymous", submitted:"Posted", instructor:"Instructor", footerNote:"Course reviews are a guide only; consider your own learning needs.", searchButton:"Search", reviewPages:"Review pages", sortLabel:"Sort", sortHot:"Most popular", sortTime:"Newest first", like:"Like", liked:"Liked", loginToLike:"Sign in to like a review", likeError:"Could not update like. Please try again."
   }
 };
-let language = localStorage.getItem("course-review-language") || "en";
+let language = localStorage.getItem("interface-language") || localStorage.getItem("course-review-language") || "en";
+let courseInformationLanguage = localStorage.getItem("course-information-language") || "en";
 let allCourses = [];
 let allReviews = [];
 let categories = [];
@@ -48,8 +49,35 @@ function applyLanguage() {
   document.querySelectorAll("[data-i18n]").forEach(el => { const val = copy[language][el.dataset.i18n]; if (typeof val === "string") el.textContent = val; });
   document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = tr(el.dataset.i18nPlaceholder); });
   document.querySelectorAll("[data-i18n-aria-label]").forEach(el => el.setAttribute("aria-label", tr(el.dataset.i18nAriaLabel)));
-  $("languageToggle").textContent = language === "zh" ? "English" : "中文";
+  const preferencesButton = $("languagePreferencesButton");
+  if (preferencesButton) preferencesButton.textContent = tr("languagePreferencesButton");
+  syncLanguagePreferenceControls();
   renderFeed();
+}
+function syncLanguagePreferenceControls() {
+  if ($("interfaceLanguageSelect")) $("interfaceLanguageSelect").value = language;
+  if ($("courseInformationLanguageSelect")) $("courseInformationLanguageSelect").value = courseInformationLanguage;
+}
+function openLanguagePreferences() {
+  const modal = $("languagePreferencesModal"); if (!modal) return;
+  syncLanguagePreferenceControls(); modal.classList.remove("hidden"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("language-preferences-open"); $("closeLanguagePreferences")?.focus();
+}
+function closeLanguagePreferences() {
+  const modal = $("languagePreferencesModal"); if (!modal) return;
+  modal.classList.add("hidden"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("language-preferences-open");
+}
+function bindLanguagePreferences() {
+  $("languagePreferencesButton")?.addEventListener("click", openLanguagePreferences);
+  $("closeLanguagePreferences")?.addEventListener("click", closeLanguagePreferences);
+  $("languagePreferencesModal")?.addEventListener("click", event => { if (event.target === $("languagePreferencesModal")) closeLanguagePreferences(); });
+  $("interfaceLanguageSelect")?.addEventListener("change", event => { language = event.target.value; localStorage.setItem("interface-language", language); localStorage.setItem("course-review-language", language); applyLanguage(); });
+  $("courseInformationLanguageSelect")?.addEventListener("change", event => { courseInformationLanguage = event.target.value; localStorage.setItem("course-information-language", courseInformationLanguage); renderFeed(); });
+  document.addEventListener("keydown", event => { if (event.key === "Escape") closeLanguagePreferences(); });
+}
+function localizedCourseField(course, englishField, japaneseField, fallback) {
+  const preferred = courseInformationLanguage === "ja" ? course?.[japaneseField] : course?.[englishField];
+  const alternate = courseInformationLanguage === "ja" ? course?.[englishField] : course?.[japaneseField];
+  return { main: String(preferred || alternate || fallback || ""), secondary: preferred && alternate ? String(alternate) : "" };
 }
 function populateCategories() {}
 function selectedBounds() {
@@ -118,8 +146,8 @@ function renderFeed() {
   const pageReviews = visible.slice(pageStart, pageStart + REVIEWS_PER_PAGE);
   pageReviews.forEach(review => {
     const course = resolveCourse(review, coursesById, coursesByName);
-    const courseName = course["Course Name"] || review.course_name || String(review.course_id || tr("courseFallback"));
-    const instructor = course["Instructor"] || review.instructor || "—";
+    const courseName = localizedCourseField(course, "Course Name", "Japanese course name", review.course_name || String(review.course_id || tr("courseFallback"))).main;
+    const instructor = localizedCourseField(course, "Instructor", "Japanese instructor", review.instructor || "—").main;
     const related = allReviews.filter(r => String(r.course_id) === String(review.course_id));
     const article = document.createElement("article"); article.className = "feed-review-card";
     const avatar = document.createElement("div"); avatar.className = "review-avatar"; avatar.textContent = review.is_anonymous ? "?" : (review.display_name || tr("studentFallback")).trim().slice(0,1).toUpperCase();
@@ -251,7 +279,7 @@ async function init() {
   $("reviewsStatus").textContent = "";
 }
 
-$("languageToggle").addEventListener("click", () => { language = language === "zh" ? "en" : "zh"; localStorage.setItem("course-review-language", language); if ($("reviewCategoryFilter")) populateCategories(); applyLanguage(); });
+bindLanguagePreferences();
 $("reviewSearchForm").addEventListener("submit", event => { event.preventDefault(); currentReviewPage = 1; renderFeed(); });
 $("reviewSearchInput").addEventListener("input", () => { currentReviewPage = 1; renderFeed(); });
 $("reviewSort")?.addEventListener("change", () => { currentSort = $("reviewSort").value; currentReviewPage = 1; renderFeed(); });
