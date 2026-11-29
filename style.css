@@ -1136,3 +1136,14 @@ button, input, select, textarea { font-family: inherit; }
   .language-preference-field label,
   .language-preference-field select { font-size: 15px; }
 }
+
+html body .compass-hero {
+    background-image: url("./assets/hero-banner-bg.png") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+
+html body .compass-hero::before {
+    background-image: none !important;
+}

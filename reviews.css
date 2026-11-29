@@ -209,3 +209,36 @@ body.language-preferences-open{overflow:hidden}
   .review-filter-panel h3,
   .review-filter-panel .filter-group-title { font-size: 17px; }
 }
+
+/* Shared header/profile/hero appearance aligned with index.html */
+.reviews-page .compass-nav .profile-button { border:0; background:transparent; color:inherit; cursor:pointer; padding:10px 4px; font:inherit; white-space:nowrap; }
+.reviews-page .compass-nav .profile-button:not(.hidden) { display:inline-flex; }
+.reviews-page .compass-hero { background-image:url("./assets/hero-banner-bg.png") !important; background-size:cover !important; background-position:center center !important; background-repeat:no-repeat !important; }
+.reviews-page .compass-hero::before { content:none !important; background-image:none !important; }
+.my-review-editor { margin:14px 0; padding:16px; border:1px solid var(--line); border-radius:12px; background:#fbfaf6; }
+.my-review-editor form { display:grid; gap:9px; }
+.my-review-editor input[type=range] { width:100%; }
+.my-review-editor textarea,.my-review-editor select { width:100%; padding:10px; border:1px solid #d9d8d1; border-radius:8px; font:inherit; }
+.my-review-anonymous { display:flex; align-items:center; gap:8px; }
+.my-review-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+
+/* Profile edit-review form aligned with the redesigned course review form */
+.my-review-editor { padding: 22px; }
+.my-review-editor > h3 { margin: 0 0 18px; font-size: 20px; color: var(--ink); }
+.my-review-editor .redesigned-form { display:flex; flex-direction:column; gap:0; }
+.my-review-editor .level-picker { margin-bottom:20px; }
+.my-review-editor .slider-rating-grid { margin-bottom:26px; }
+.my-review-editor .comment-section { margin-bottom:18px; }
+.my-review-editor .my-review-actions { margin-top:2px; }
+.my-review-editor .my-review-actions .primary-button { align-self:flex-start; }
+.my-review-editor .notice { margin-top:10px; }
+@media(max-width:680px){.my-review-editor{padding:16px}.my-review-editor .slider-rating-grid{grid-template-columns:1fr}}
+
+/* Expand Profile modal while editing, matching the wider index course-review form. */
+.reviews-page .profile-panel.editing-review { width:min(1040px,calc(100vw - 64px)); max-height:92vh; padding:32px 36px; }
+@media(max-width:680px){.reviews-page .profile-panel.editing-review{width:calc(100vw - 24px);padding:22px 18px}}
+/* Edit form stays visually tied to the specific review being edited. */
+.my-review-card .my-review-editor { margin:18px 0 2px; }
+.my-review-edit-course-title { display:block; margin-top:7px; color:#527b80; font-size:16px; font-weight:650; line-height:1.4; overflow-wrap:anywhere; }
+.my-review-card:has(.my-review-editor) { border-color:#b9d0c8; background:#fcfcf8; }
+.my-review-card:has(.my-review-editor) > strong { color:#2b6078; }
