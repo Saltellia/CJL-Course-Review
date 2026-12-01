@@ -305,7 +305,7 @@ async function loadReviews() {
   }
 
   const userReviews = (userResult.data || []).map(row => ({
-    ...row, workload: row.workload == null ? row.workload : 11 - Number(row.workload),
+    ...row,
     source: null
   }));
 
@@ -313,7 +313,7 @@ async function loadReviews() {
     ...row,
     // Imported reviews use the derived one-decimal Perceived Level from the view.
     level: row.perceived_level ?? row.level,
-    workload: row.workload == null ? row.workload : 11 - Number(row.workload),
+    workload: row.workload,
     course_id: row.course_id || row.course_name || "",
     created_at: row.created_at || null,
     source: row.source || "external",
@@ -675,7 +675,7 @@ $("reviewForm").addEventListener("submit", async (event) => {
   const review = {
     course_id: courseKey(currentCourse),
     user_id: currentUser.id,
-    workload: 11 - Number($("workloadInput").value),
+    workload: Number($("workloadInput").value),
     easiness: Number($("easinessInput").value),
     level: Number($("perceivedDifficultyInput").value),
     comment: $("commentInput").value.trim() || null,
