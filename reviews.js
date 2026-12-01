@@ -6,10 +6,10 @@ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
 const $ = (id) => document.getElementById(id);
 const copy = {
   zh: {
-    brand:"CJL Compass", close:"关闭", closeLogin:"关闭登录窗口", courseFilters:"课程筛选", levelRange:"难度范围", levelRating:"难度评分", minimumWorkload:"最低工作量", maximumWorkload:"最高工作量", minimumEasiness:"最低给分宽松度", maximumEasiness:"最高给分宽松度", filterByCategory:"按类别筛选", searchCourses:"搜索课程或教员", profile:"个人主页", nickname:"昵称", nicknameHelp:"该昵称会显示在你未匿名公开的评价中。", saveNickname:"保存昵称", myReviews:"我写过的评价", signOut:"退出登录", nicknamePlaceholder:"请输入昵称", nicknameSaved:"昵称已保存。", nicknameSaveFailed:"昵称保存失败，请检查数据库权限。", emptyMyReviews:"你还没有发表评价。", previousPage:"上一页", nextPage:"下一页", languagePreferencesButton:"语言偏好设置", languagePreferencesTitle:"语言偏好设置", interfaceLanguage:"界面语言", interfaceLanguageHelp:"控制网站菜单、按钮及其他界面文字。", courseInformationLanguage:"课程信息语言", courseInformationLanguageHelp:"仅控制课程名称和教员姓名的显示语言。", backToCourses:"课程评价与提交", about:"关于我们", documentTitle:"课程评价 | CJL Compass", heroTagline:"找到适合你的课程，找到自己的方向。", heroEyebrow:"早稻田大学课程评价指南", heroDescription:"真实的课程评价，帮你找到更适合的学习方向。", searchPlaceholder:"搜索课程或教员名称（支持模糊搜索）", filterTitle:"筛选条件", level:"体感难度", workload:"工作量", easiness:"给分宽松度", veryLight:"超多", veryHeavy:"超少", veryStrict:"严格", veryEasy:"宽松", category:"课程类别", allCategories:"所有类别", catGrammar:"语法", catWrittenExpression:"书面表达", catReadingComprehension:"阅读理解", catListeningComprehension:"听力理解", catSocietyCulture:"社会与文化", catOralExpression:"口语表达", catVocabulary:"词汇", catBusinessJapanese:"商务日语", catAcademicJapanese:"学术日语", catZeroBeginners:"日语零基础入门", catKanji:"专项日语（汉字）", catConversation:"专项日语（会话）", catNihongo:"日本语（Nihongo）", catComprehensiveJapanese:"综合日语", resetFilters:"重置筛选", allReviews:"课程评价", viewOnly:"仅浏览", loading:"正在加载评价…", reviewCount:(n)=>`共 ${n} 条评价`, noResults:"没有找到符合条件的评价。请尝试调整筛选范围。", loadError:"评价加载失败。请检查 Supabase reviews 表的 SELECT 权限与 RLS 策略。", workloadLabel:"工作量", easinessLabel:"给分宽松度", levelLabel:"体感难度", reviewTag:"评价", courseFallback:"课程", studentFallback:"学生", anonymous:"匿名用户", submitted:"发布于", instructor:"教员", footerNote:"课程信息仅供选课参考，请结合个人情况判断。", searchButton:"搜索", reviewPages:"评价分页", sortLabel:"排序", sortHot:"按热度排序", sortTime:"按时间排序", like:"点赞", liked:"已点赞", loginToLike:"请登录后点赞", likeError:"点赞操作失败，请重试", editReview:"编辑评价", deleteReview:"删除评价", deleteReviewConfirm:"确定删除这条评价吗？此操作无法撤销。", deleteReviewError:"删除失败，请检查数据库权限。", saveChanges:"保存修改", cancel:"取消", shareExperience:"分享课程心得", shareExperienceHelp:"具体细节能帮助其他学生更好地了解课程", comment:"课程评价", commentPlaceholder:"你学到了什么？作业和考试如何评分？教员的教学风格如何？", anonymousLabel:"以匿名方式公开", anonymousHelp:"评价不会显示你的邮箱或账户身份。", anonymousDefault:"默认启用", levelHint:"根据你的体验选择 · 1–8", easinessDefinition:"教员评分宽松程度", workloadMin:"非常繁重", workloadMax:"非常轻", easinessMin:"非常严格", easinessMax:"非常宽松", reviewUpdateError:"评价更新失败，请检查数据库权限。"
+    brand:"CJL Compass", close:"关闭", closeLogin:"关闭登录窗口", courseFilters:"课程筛选", levelRange:"官方课程等级范围", levelRating:"学生感知难度评分", syllabusLevel:"官方课程等级", minimumWorkload:"最低工作量", maximumWorkload:"最高工作量", minimumEasiness:"最低给分宽松度", maximumEasiness:"最高给分宽松度", filterByCategory:"按类别筛选", searchCourses:"搜索课程或教员", profile:"个人主页", nickname:"昵称", nicknameHelp:"该昵称会显示在你未匿名公开的评价中。", saveNickname:"保存昵称", myReviews:"我写过的评价", signOut:"退出登录", nicknamePlaceholder:"请输入昵称", nicknameSaved:"昵称已保存。", nicknameSaveFailed:"昵称保存失败，请检查数据库权限。", emptyMyReviews:"你还没有发表评价。", previousPage:"上一页", nextPage:"下一页", languagePreferencesButton:"语言偏好设置", languagePreferencesTitle:"语言偏好设置", interfaceLanguage:"界面语言", interfaceLanguageHelp:"控制网站菜单、按钮及其他界面文字。", courseInformationLanguage:"课程信息语言", courseInformationLanguageHelp:"仅控制课程名称和教员姓名的显示语言。", backToCourses:"浏览课程", about:"关于我们", documentTitle:"课程评价 | CJL Compass", heroTagline:"找到适合你的课程，找到自己的方向。", heroEyebrow:"CJL院系课程评价指南", heroDescription:"面向早稻田大学CJL课程的学生评价指南。浏览真实课程评价，比较课程工作量、给分宽松度与体感难度，也可以分享自己的修课体验。", searchPlaceholder:"搜索课程名称或教员姓名……", filterTitle:"筛选条件", level:"学生感知难度", syllabusLevel:"官方课程等级", workload:"工作量", easiness:"给分宽松度", veryLight:"超多", veryHeavy:"超少", veryStrict:"严格", veryEasy:"宽松", category:"课程类别", allCategories:"所有类别", catGrammar:"语法", catWrittenExpression:"书面表达", catReadingComprehension:"阅读理解", catListeningComprehension:"听力理解", catSocietyCulture:"社会与文化", catOralExpression:"口语表达", catVocabulary:"词汇", catBusinessJapanese:"商务日语", catAcademicJapanese:"学术日语", catZeroBeginners:"日语零基础入门", catKanji:"专项日语（汉字）", catConversation:"专项日语（会话）", catNihongo:"日本语（Nihongo）", catComprehensiveJapanese:"综合日语", resetFilters:"重置筛选", allReviews:"课程评价", viewOnly:"仅浏览", loading:"正在加载评价…", reviewCount:(n)=>`共 ${n} 条评价`, noResults:"没有找到符合条件的评价。请尝试调整筛选范围。", loadError:"评价加载失败。请检查 Supabase reviews 表的 SELECT 权限与 RLS 策略。", workloadLabel:"工作量", easinessLabel:"给分宽松度", levelLabel:"学生感知难度", reviewTag:"评价", courseFallback:"课程", studentFallback:"学生", anonymous:"匿名用户", submitted:"发布于", instructor:"教员", footerNote:"课程信息仅供选课参考，请结合个人情况判断。", searchButton:"搜索", reviewPages:"评价分页", sortLabel:"排序", sortHot:"按热度排序", sortTime:"按时间排序", like:"点赞", liked:"已点赞", loginToLike:"请登录后点赞", likeError:"点赞操作失败，请重试", editReview:"编辑评价", deleteReview:"删除评价", deleteReviewConfirm:"确定删除这条评价吗？此操作无法撤销。", deleteReviewError:"删除失败，请检查数据库权限。", saveChanges:"保存修改", cancel:"取消", shareExperience:"分享课程心得", shareExperienceHelp:"具体细节能帮助其他学生更好地了解课程", comment:"课程评价", commentPlaceholder:"你学到了什么？作业和考试如何评分？教员的教学风格如何？", anonymousLabel:"以匿名方式公开", anonymousHelp:"评价不会显示你的邮箱或账户身份。", anonymousDefault:"默认启用", levelHint:"根据你的体验选择 · 1–8", easinessDefinition:"教员评分宽松程度", workloadMin:"非常繁重", workloadMax:"非常轻", easinessMin:"非常严格", easinessMax:"非常宽松", reviewUpdateError:"评价更新失败，请检查数据库权限。", translatedFrom:"自动翻译"
   },
   en: {
-    brand:"CJL Compass", close:"Close", closeLogin:"Close login", courseFilters:"Course filters", levelRange:"Level range", levelRating:"Level rating", minimumWorkload:"Minimum workload", maximumWorkload:"Maximum workload", minimumEasiness:"Minimum easiness", maximumEasiness:"Maximum easiness", filterByCategory:"Filter by category", searchCourses:"Search courses or instructors", profile:"Profile", nickname:"Nickname", nicknameHelp:"This name appears on reviews that are not anonymous.", saveNickname:"Save nickname", myReviews:"My reviews", signOut:"Sign out", nicknamePlaceholder:"Enter a nickname", nicknameSaved:"Nickname saved.", nicknameSaveFailed:"Nickname save failed. Check database permissions.", emptyMyReviews:"You have not written any reviews yet.", previousPage:"Previous", nextPage:"Next", languagePreferencesButton:"Language Preferences", languagePreferencesTitle:"Language Preferences", interfaceLanguage:"Interface Language", interfaceLanguageHelp:"Controls menus, buttons, and other website text.", courseInformationLanguage:"Course Information", courseInformationLanguageHelp:"Controls course names and instructor names only.", backToCourses:"Course ratings & submit", about:"About", documentTitle:"Course Reviews | CJL Compass", heroTagline:"Find your course. Find your way.", heroEyebrow:"Waseda course review guide", heroDescription:"Real student reviews to help you find the right direction.", searchPlaceholder:"Search courses or instructors", filterTitle:"Filters", level:"Level", workload:"Workload", easiness:"Grading leniency", veryLight:"Very heavy", veryHeavy:"Very light", veryStrict:"Strict", veryEasy:"Lenient", category:"Course category", allCategories:"All categories", catGrammar:"Grammar", catWrittenExpression:"Written Expression", catReadingComprehension:"Reading Comprehension", catListeningComprehension:"Listening Comprehension", catSocietyCulture:"Society and Culture", catOralExpression:"Oral Expression", catVocabulary:"Vocabulary", catBusinessJapanese:"Business Japanese", catAcademicJapanese:"Academic Japanese", catZeroBeginners:"Japanese for 'Zero' Beginners", catKanji:"Skill-based Japanese (Kanji)", catConversation:"Skill-based Japanese (Conversation)", catNihongo:"Nihongo", catComprehensiveJapanese:"Comprehensive Japanese", resetFilters:"Reset filters", allReviews:"Course reviews", viewOnly:"View only", loading:"Loading reviews…", reviewCount:(n)=>`${n} reviews`, noResults:"No reviews match these filters. Try broadening your range.", loadError:"Could not load reviews. Check SELECT permissions and RLS policies on the Supabase reviews table.", workloadLabel:"Workload", easinessLabel:"Grading leniency", levelLabel:"Level", reviewTag:"Review", courseFallback:"Course", studentFallback:"Student", anonymous:"Anonymous", submitted:"Posted", instructor:"Instructor", footerNote:"Course reviews are a guide only; consider your own learning needs.", searchButton:"Search", reviewPages:"Review pages", sortLabel:"Sort", sortHot:"Most popular", sortTime:"Newest first", like:"Like", liked:"Liked", loginToLike:"Sign in to like a review", likeError:"Could not update like. Please try again.", editReview:"Edit review", deleteReview:"Delete review", deleteReviewConfirm:"Delete this review? This action cannot be undone.", deleteReviewError:"Could not delete review. Check permissions.", saveChanges:"Save changes", cancel:"Cancel", shareExperience:"Share your experience", shareExperienceHelp:"Specific details are more helpful to other students", comment:"Course review", commentPlaceholder:"What did you learn? How were assignments and exams graded? What was the instructor’s teaching style like?", anonymousLabel:"Publish anonymously", anonymousHelp:"Your email and account identity will not be shown with this review.", anonymousDefault:"Default enabled", levelHint:"Choose based on your experience · 1–8", easinessDefinition:"How leniently the instructor grades", workloadMin:"Very heavy", workloadMax:"Very light", easinessMin:"Very strict", easinessMax:"Very lenient", reviewUpdateError:"Could not update review. Check permissions."
+    brand:"CJL Compass", close:"Close", closeLogin:"Close login", courseFilters:"Course filters", levelRange:"Official level range", levelRating:"Perceived level rating", syllabusLevel:"Official Level", minimumWorkload:"Minimum workload", maximumWorkload:"Maximum workload", minimumEasiness:"Minimum easiness", maximumEasiness:"Maximum easiness", filterByCategory:"Filter by category", searchCourses:"Search courses or instructors", profile:"Profile", nickname:"Nickname", nicknameHelp:"This name appears on reviews that are not anonymous.", saveNickname:"Save nickname", myReviews:"My reviews", signOut:"Sign out", nicknamePlaceholder:"Enter a nickname", nicknameSaved:"Nickname saved.", nicknameSaveFailed:"Nickname save failed. Check database permissions.", emptyMyReviews:"You have not written any reviews yet.", previousPage:"Previous", nextPage:"Next", languagePreferencesButton:"Language Preferences", languagePreferencesTitle:"Language Preferences", interfaceLanguage:"Interface Language", interfaceLanguageHelp:"Controls menus, buttons, and other website text.", courseInformationLanguage:"Course Information", courseInformationLanguageHelp:"Controls course names and instructor names only.", backToCourses:"Browse Courses", about:"About", documentTitle:"Course Reviews | CJL Compass", heroTagline:"Find your course. Find your way.", heroEyebrow:"CJL course review guide", heroDescription:"A community-built guide to Waseda CJL courses. Explore student reviews, compare workload, grading leniency and course difficulty, and share your own experience.", searchPlaceholder:"Search courses or instructors", filterTitle:"Filters", level:"Perceived Level", syllabusLevel:"Official Level", workload:"Workload", easiness:"Grading leniency", veryLight:"Very heavy", veryHeavy:"Very light", veryStrict:"Strict", veryEasy:"Lenient", category:"Course category", allCategories:"All categories", catGrammar:"Grammar", catWrittenExpression:"Written Expression", catReadingComprehension:"Reading Comprehension", catListeningComprehension:"Listening Comprehension", catSocietyCulture:"Society and Culture", catOralExpression:"Oral Expression", catVocabulary:"Vocabulary", catBusinessJapanese:"Business Japanese", catAcademicJapanese:"Academic Japanese", catZeroBeginners:"Japanese for 'Zero' Beginners", catKanji:"Skill-based Japanese (Kanji)", catConversation:"Skill-based Japanese (Conversation)", catNihongo:"Nihongo", catComprehensiveJapanese:"Comprehensive Japanese", resetFilters:"Reset filters", allReviews:"Course reviews", viewOnly:"View only", loading:"Loading reviews…", reviewCount:(n)=>`${n} reviews`, noResults:"No reviews match these filters. Try broadening your range.", loadError:"Could not load reviews. Check SELECT permissions and RLS policies on the Supabase reviews table.", workloadLabel:"Workload", easinessLabel:"Grading leniency", levelLabel:"Perceived Level", reviewTag:"Review", courseFallback:"Course", studentFallback:"Student", anonymous:"Anonymous", submitted:"Posted", instructor:"Instructor", footerNote:"Course reviews are a guide only; consider your own learning needs.", searchButton:"Search", reviewPages:"Review pages", sortLabel:"Sort", sortHot:"Most popular", sortTime:"Newest first", like:"Like", liked:"Liked", loginToLike:"Sign in to like a review", likeError:"Could not update like. Please try again.", editReview:"Edit review", deleteReview:"Delete review", deleteReviewConfirm:"Delete this review? This action cannot be undone.", deleteReviewError:"Could not delete review. Check permissions.", saveChanges:"Save changes", cancel:"Cancel", shareExperience:"Share your experience", shareExperienceHelp:"Specific details are more helpful to other students", comment:"Course review", commentPlaceholder:"What did you learn? How were assignments and exams graded? What was the instructor’s teaching style like?", anonymousLabel:"Publish anonymously", anonymousHelp:"Your email and account identity will not be shown with this review.", anonymousDefault:"Default enabled", levelHint:"Choose based on your experience · 1–8", easinessDefinition:"How leniently the instructor grades", workloadMin:"Very heavy", workloadMax:"Very light", easinessMin:"Very strict", easinessMax:"Very lenient", reviewUpdateError:"Could not update review. Check permissions.",translatedFrom:"Auto-translated"
   }
 };
 const tradMap = {"课程":"課程","评价":"評價","语言":"語言","偏好":"偏好","设置":"設定","界面":"介面","控制":"控制","网站":"網站","菜单":"選單","按钮":"按鈕","其他":"其他","文字":"文字","课程名称":"課程名稱","教员":"教員","真实":"真實","学生":"學生","浏览":"瀏覽","方向":"方向","搜索":"搜尋","名称":"名稱","模糊":"模糊","筛选":"篩選","条件":"條件","类别":"類別","所有":"所有","工作量":"工作量","给分":"給分","宽松度":"寬鬆度","容易":"容易","严格":"嚴格","课程评价":"課程評價","仅浏览":"僅瀏覽","加载":"載入","失败":"失敗","检查":"檢查","权限":"權限","策略":"策略","评价":"評價","符合":"符合","调整":"調整","范围":"範圍","学生":"學生","课程":"課程","发布":"發布","匿名":"匿名","用户":"使用者","时间":"時間","排序":"排序","点赞":"按讚","登录":"登入","已点赞":"已按讚","请":"請","更新":"更新","成功":"成功","删除":"刪除","编辑":"編輯","确定":"確定","此":"此","操作":"操作","无法":"無法","撤销":"撤銷","保存":"保存","修改":"修改","分享":"分享","体验":"體驗","具体":"具體","细节":"細節","帮助":"幫助","评论":"評論","你学到了":"你學到了","作业":"作業","考试":"考試","如何":"如何","评分":"評分","教员":"教員","教学":"教學","风格":"風格","匿名方式":"匿名方式","公开":"公開","邮箱":"郵箱","身份":"身分","不会":"不會","显示":"顯示","默认":"預設","启用":"啟用","选择":"選擇","根据":"根據","超少":"超少","超多":"超多","容易":"容易","严苛":"嚴苛","非常":"非常","困难":"困難","学生":"學生","你还没有":"你還沒有","发表":"發表","昵称":"暱稱","失败":"失敗","已保存":"已保存","上一页":"上一頁","下一页":"下一頁"};
@@ -18,10 +18,10 @@ function toTraditional(text){let out=String(text);for(const [a,b] of Object.entr
 copy.zh.emptyMyReviews="你还没有发表评价。"; copy.zh.nicknameSaved="昵称已保存。"; copy.zh.nicknameSaveFailed="昵称保存失败，请检查数据库权限。"; copy.zh.previousPage="上一页"; copy.zh.nextPage="下一页";
 copy["zh-TW"] = Object.fromEntries(Object.entries(copy.zh).map(([k,v])=>[k,typeof v==="string"?toTraditional(v):v]));
 Object.assign(copy["zh-TW"], {
-  brand:"CJL Compass", close:"關閉", closeLogin:"關閉登入視窗", courseFilters:"課程篩選", levelRange:"難度範圍", levelRating:"難度評分", minimumWorkload:"最低工作量", maximumWorkload:"最高工作量", minimumEasiness:"最低給分寬鬆度", maximumEasiness:"最高給分寬鬆度", filterByCategory:"按類別篩選", searchCourses:"搜尋課程或教師", profile:"個人主頁", nickname:"暱稱", nicknameHelp:"此暱稱會顯示在你未匿名公開的評價中。", saveNickname:"儲存暱稱", myReviews:"我的評價", signOut:"登出", previousPage:"上一頁", nextPage:"下一頁", nicknamePlaceholder:"請輸入暱稱", nicknameSaved:"暱稱已儲存。", nicknameSaveFailed:"暱稱儲存失敗，請檢查資料庫權限。", emptyMyReviews:"你還沒有發表評價。",
+  brand:"CJL Compass", close:"關閉", closeLogin:"關閉登入視窗", courseFilters:"課程篩選", levelRange:"官方課程級別範圍", levelRating:"學生感知難度評分", syllabusLevel:"官方課程級別", minimumWorkload:"最低工作量", maximumWorkload:"最高工作量", minimumEasiness:"最低給分寬鬆度", maximumEasiness:"最高給分寬鬆度", filterByCategory:"按類別篩選", searchCourses:"搜尋課程或教師", profile:"個人主頁", nickname:"暱稱", nicknameHelp:"此暱稱會顯示在你未匿名公開的評價中。", saveNickname:"儲存暱稱", myReviews:"我的評價", signOut:"登出", previousPage:"上一頁", nextPage:"下一頁", nicknamePlaceholder:"請輸入暱稱", nicknameSaved:"暱稱已儲存。", nicknameSaveFailed:"暱稱儲存失敗，請檢查資料庫權限。", emptyMyReviews:"你還沒有發表評價。",
   languagePreferencesButton:"語言偏好設定", languagePreferencesTitle:"語言偏好設定", interfaceLanguage:"介面語言", interfaceLanguageHelp:"控制網站選單、按鈕及其他介面文字。", courseInformationLanguage:"課程資訊語言", courseInformationLanguageHelp:"僅控制課程名稱和教師姓名的顯示語言。",
-  backToCourses:"課程評價與提交", about:"關於我們", documentTitle:"課程評價 | CJL Compass", heroTagline:"找到適合你的課程，找到自己的方向。", heroEyebrow:"早稻田大學課程評價指南", heroDescription:"真實的課程評價，幫助你找到更適合的學習方向。", searchPlaceholder:"搜尋課程或教師名稱（支援模糊搜尋）", filterTitle:"篩選條件", level:"體感難度", levelLabel:"體感難度", easinessMin:"非常嚴格", easinessMax:"非常寬鬆", allCategories:"所有類別", catGrammar:"語法", catWrittenExpression:"書面表達", catReadingComprehension:"閱讀理解", catListeningComprehension:"聽力理解", catSocietyCulture:"社會與文化", catOralExpression:"口語表達", catVocabulary:"詞彙", catBusinessJapanese:"商務日語", catAcademicJapanese:"學術日語", catZeroBeginners:"日語零基礎入門", catKanji:"專項日語（漢字）", catConversation:"專項日語（會話）", catNihongo:"日本語（Nihongo）", catComprehensiveJapanese:"綜合日語", resetFilters:"重設篩選", allReviews:"課程評價", viewOnly:"僅瀏覽", loading:"正在載入評價…", noResults:"沒有找到符合條件的評價。請嘗試調整篩選範圍。", loadError:"評價載入失敗。請檢查 Supabase reviews 表的 SELECT 權限與 RLS 政策。",
-  workload:"工作量", easiness:"給分寬鬆度", veryLight:"非常繁重", veryHeavy:"非常輕", workloadMin:"非常繁重", workloadMax:"非常輕", veryStrict:"非常嚴格", veryEasy:"非常寬鬆", category:"課程類別", reviewTag:"評價", courseFallback:"課程", studentFallback:"學生", anonymous:"匿名使用者", submitted:"發布於", instructor:"教師", footerNote:"課程資訊僅供選課參考，請結合個人情況判斷。", searchButton:"搜尋", reviewPages:"評價分頁", sortLabel:"排序", sortHot:"按熱門程度排序", sortTime:"按時間排序", like:"按讚", liked:"已按讚", loginToLike:"請登入後按讚", likeError:"按讚操作失敗，請重試", editReview:"編輯評價", deleteReview:"刪除評價", deleteReviewConfirm:"確定刪除這條評價嗎？此操作無法復原。", deleteReviewError:"刪除失敗，請檢查資料庫權限。", saveChanges:"儲存修改", cancel:"取消", shareExperience:"分享課程心得", shareExperienceHelp:"具體細節能幫助其他學生更了解課程", comment:"課程評價", commentPlaceholder:"你學到了什麼？作業和考試如何評分？教師的教學風格如何？", anonymousLabel:"以匿名方式公開", anonymousHelp:"評價不會顯示你的電子郵件或帳戶身分。", anonymousDefault:"預設啟用", levelHint:"根據你的體驗選擇 · 1–8", easinessDefinition:"教師評分寬鬆程度", easinessMin:"非常嚴格", easinessMax:"非常寬鬆", reviewUpdateError:"評價更新失敗，請檢查資料庫權限。", emptyMyReviews:"你還沒有發表評價。"
+  backToCourses:"瀏覽課程", about:"關於我們", documentTitle:"課程評價 | CJL Compass", heroTagline:"找到適合你的課程，找到自己的方向。", heroEyebrow:"早稻田大學CJL課程評價指南", heroDescription:"面向早稻田大學CJL課程的學生評價指南。瀏覽真實課程評價，比較課程工作量、給分寬鬆度與體感難度，也可以分享自己的修課體驗。", searchPlaceholder:"搜尋課程名稱或教師姓名…", filterTitle:"篩選條件", level:"學生感知難度", syllabusLevel:"官方課程級別", levelLabel:"學生感知難度", easinessMin:"非常嚴格", easinessMax:"非常寬鬆", allCategories:"所有類別", catGrammar:"語法", catWrittenExpression:"書面表達", catReadingComprehension:"閱讀理解", catListeningComprehension:"聽力理解", catSocietyCulture:"社會與文化", catOralExpression:"口語表達", catVocabulary:"詞彙", catBusinessJapanese:"商務日語", catAcademicJapanese:"學術日語", catZeroBeginners:"日語零基礎入門", catKanji:"專項日語（漢字）", catConversation:"專項日語（會話）", catNihongo:"日本語（Nihongo）", catComprehensiveJapanese:"綜合日語", resetFilters:"重設篩選", allReviews:"課程評價", viewOnly:"僅瀏覽", loading:"正在載入評價…", noResults:"沒有找到符合條件的評價。請嘗試調整篩選範圍。", loadError:"評價載入失敗。請檢查 Supabase reviews 表的 SELECT 權限與 RLS 政策。",
+  workload:"工作量", easiness:"給分寬鬆度", veryLight:"非常繁重", veryHeavy:"非常輕", workloadMin:"非常繁重", workloadMax:"非常輕", veryStrict:"非常嚴格", veryEasy:"非常寬鬆", category:"課程類別", reviewTag:"評價", courseFallback:"課程", studentFallback:"學生", anonymous:"匿名使用者", submitted:"發布於", instructor:"教師", footerNote:"課程資訊僅供選課參考，請結合個人情況判斷。", searchButton:"搜尋", reviewPages:"評價分頁", sortLabel:"排序", sortHot:"按熱門程度排序", sortTime:"按時間排序", like:"按讚", liked:"已按讚", loginToLike:"請登入後按讚", likeError:"按讚操作失敗，請重試", editReview:"編輯評價", deleteReview:"刪除評價", deleteReviewConfirm:"確定刪除這條評價嗎？此操作無法復原。", deleteReviewError:"刪除失敗，請檢查資料庫權限。", saveChanges:"儲存修改", cancel:"取消", shareExperience:"分享課程心得", shareExperienceHelp:"具體細節能幫助其他學生更了解課程", comment:"課程評價", commentPlaceholder:"你學到了什麼？作業和考試如何評分？教師的教學風格如何？", anonymousLabel:"以匿名方式公開", anonymousHelp:"評價不會顯示你的電子郵件或帳戶身分。", anonymousDefault:"預設啟用", levelHint:"根據你的體驗選擇 · 1–8", easinessDefinition:"教師評分寬鬆程度", easinessMin:"非常嚴格", easinessMax:"非常寬鬆", reviewUpdateError:"評價更新失敗，請檢查資料庫權限。", translatedFrom:"自動翻譯", emptyMyReviews:"你還沒有發表評價。"
 });
 copy["zh-TW"].reviewCount=(n)=>`共 ${n} 條評價`;copy["zh-TW"].reviewSingular="條評價";copy["zh-TW"].reviewPlural="條評價";copy["zh-TW"].veryLight="非常繁重";copy["zh-TW"].veryHeavy="非常輕";copy["zh-TW"].workloadMin="非常繁重";copy["zh-TW"].workloadMax="非常輕";
 let language = localStorage.getItem("interface-language") || localStorage.getItem("course-review-language") || "en";
@@ -56,6 +56,27 @@ const resolveCourse = (review, coursesById, coursesByName) => {
 };
 const categoryOf = (course) => String(course["Category"] ?? course["Course Category"] ?? course["Course Type"] ?? course["カテゴリー"] ?? "").trim();
 const norm = (v) => String(v || "").trim().toLowerCase().replace(/\s+/g, "");
+function syllabusLevelRange(course) {
+  if (!course || typeof course !== "object") return null;
+  const rawMin = course.syllabus_level_min, rawMax = course.syllabus_level_max;
+  if (rawMin !== null && rawMin !== undefined && rawMin !== "" && rawMax !== null && rawMax !== undefined && rawMax !== "") {
+    const min = Number(rawMin), max = Number(rawMax);
+    if (Number.isFinite(min) && Number.isFinite(max) && min <= max) return { min, max };
+  }
+  const label = String(course.syllabus_level_label ?? "").trim();
+  const match = label.match(/^(\d+)\s*(?:[-–—]\s*(\d+))?$/);
+  if (match) {
+    const min = Number(match[1]), max = match[2] ? Number(match[2]) : min;
+    if (Number.isFinite(min) && Number.isFinite(max) && min <= max) return { min, max };
+  }
+  return null;
+}
+function formatSyllabusLevel(course) {
+  const range = syllabusLevelRange(course);
+  if (!range) return "";
+  return range.min === range.max ? String(range.min) : `${range.min}–${range.max}`;
+}
+
 function applyLanguage() {
   document.documentElement.lang = language === "zh-TW" ? "zh-TW" : (language === "zh" ? "zh-CN" : "en");
   document.querySelectorAll("[data-i18n]").forEach(el => { const val = copy[language][el.dataset.i18n]; if (typeof val === "string") el.textContent = val; });
@@ -120,13 +141,58 @@ function matchesFilters(review, course, query, bounds, category) {
   const haystack = `${course?.["Course Name"] || review.course_name || ""} ${course?.["Instructor"] || review.instructor || ""}`.toLowerCase();
   if (query && !haystack.includes(query)) return false;
   if (category && norm(categoryOf(course || {})) !== norm(category)) return false;
-  const hasLevel = review.level !== null && review.level !== undefined && review.level !== "";
-  const level = Number(review.level), workload = Number(review.workload), easiness = Number(review.easiness);
-  if (hasLevel && (level < levelMin || level > levelMax)) return false;
+  // The level filter is based on the official syllabus range for the course.
+  // Reviews' own level values remain Perceived Level and are displayed on cards,
+  // but are deliberately not used for filtering by syllabus level.
+  const syllabusRange = syllabusLevelRange(course);
+  const fullSyllabusRange = levelMin === 1 && levelMax === 8;
+  if (!fullSyllabusRange && (!syllabusRange || syllabusRange.max < levelMin || syllabusRange.min > levelMax)) return false;
+  const workload = Number(review.workload), easiness = Number(review.easiness);
   if (!Number.isFinite(workload) || workload < bounds.wMin || workload > bounds.wMax) return false;
   if (!Number.isFinite(easiness) || easiness < bounds.eMin || easiness > bounds.eMax) return false;
   return true;
 }
+const detectedSourceLanguageCache = new Map();
+const sourceLanguageNames = {
+  "zh-CN": { en: "Simplified Chinese", zh: "简体中文", "zh-TW": "簡體中文" },
+  "zh-TW": { en: "Traditional Chinese", zh: "繁体中文", "zh-TW": "繁體中文" },
+  "ja": { en: "Japanese", zh: "日语", "zh-TW": "日語" },
+  "en": { en: "English", zh: "英语", "zh-TW": "英語" },
+  "ko": { en: "Korean", zh: "韩语", "zh-TW": "韓語" },
+  "fr": { en: "French", zh: "法语", "zh-TW": "法語" },
+  "de": { en: "German", zh: "德语", "zh-TW": "德語" },
+  "es": { en: "Spanish", zh: "西班牙语", "zh-TW": "西班牙語" },
+  "ru": { en: "Russian", zh: "俄语", "zh-TW": "俄語" }
+};
+function languageDisplayName(code) {
+  const locale = language === "zh-TW" ? "zh-TW" : (language === "zh" ? "zh" : "en");
+  return sourceLanguageNames[code]?.[locale] || code || "Unknown language";
+}
+async function detectSourceLanguage(text) {
+  if (!text) return null;
+  if (detectedSourceLanguageCache.has(text)) return detectedSourceLanguageCache.get(text);
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=${encodeURIComponent(text)}`;
+    const response = await fetch(url);
+    const data = await response.json();
+    const detected = data?.[2] || null;
+    detectedSourceLanguageCache.set(text, detected);
+    return detected;
+  } catch (error) {
+    console.warn("Source language detection failed:", error);
+    return null;
+  }
+}
+function appendTranslationNotice(comment, sourceLanguage) {
+  if (!sourceLanguage) return;
+  const targetLanguage = language === "zh-TW" || language === "zh" ? "zh-CN" : "en";
+  if (sourceLanguage === targetLanguage) return;
+  const note = document.createElement("small");
+  note.className = "translation-note";
+  note.textContent = tr("translatedFrom").replace("{language}", languageDisplayName(sourceLanguage));
+  comment.appendChild(note);
+}
+
 function renderFeed() {
   const feed = $("reviewFeed");
   if (!feed) return;
@@ -175,7 +241,31 @@ function renderFeed() {
     const tags = document.createElement("div"); tags.className = "feed-tags";
     const tagValues = [review.level !== null && review.level !== undefined ? `${tr("levelLabel")} ${review.level}/8` : "", localizedCategory(categoryOf(course)), review.source ? (language === "zh-TW" ? "匯入評價" : (language === "zh" ? "导入评价" : "Imported review")) : tr("reviewTag")].filter(Boolean);
     tagValues.forEach(value => { const tag = document.createElement("span"); tag.textContent = value; tags.appendChild(tag); });
-    const comment = document.createElement("p"); comment.className = "feed-review-comment"; comment.textContent = review.comment || "—";
+    const comment = document.createElement("p");
+comment.className = "feed-review-comment";
+const rawComment = review.comment || "—";
+const currentLangSnapshot = language;
+if (review.translations && review.translations[language]) {
+  comment.textContent = review.translations[language];
+  if (review.comment) {
+    if (language === currentLangSnapshot && comment.isConnected) {
+  appendTranslationNotice(comment);
+}
+  }
+} else {
+  comment.textContent = rawComment;
+  if (review.comment) {
+    translateText(review.comment, currentLangSnapshot).then(async (translated) => {
+      if (language === currentLangSnapshot && comment.isConnected) {
+        comment.textContent = translated;
+        if (language === currentLangSnapshot && comment.isConnected) appendTranslationNotice(comment, sourceLanguage);
+      }
+      review.translations = { ...(review.translations || {}), [currentLangSnapshot]: translated };
+      const table = review.source ? "imported_reviews" : "reviews";
+      await client.from(table).update({ translations: review.translations }).eq("id", review.id);
+    });
+  }
+}
     const stats = document.createElement("div"); stats.className = "feed-review-stats";
     const score1 = document.createElement("div"); score1.className = "feed-score workload-score"; score1.innerHTML = `<span>${tr("workloadLabel")}</span><strong>${Number(review.workload).toFixed(1)} / 10</strong>`;
     const score2 = document.createElement("div"); score2.className = "feed-score easiness-score"; score2.innerHTML = `<span>${tr("easinessLabel")}</span><strong>${Number(review.easiness).toFixed(1)} / 10</strong>`;
@@ -282,14 +372,16 @@ function bindProfile(){document.querySelectorAll("[data-edit-level]").forEach(bt
 
 async function init() {
   applyLanguage();
-  const [courseResult, reviewResult, importedResult] = await Promise.all([
+  const [courseResult, reviewResult, importedResult, importedLevelResult] = await Promise.all([
     client.from("CJL Courses").select("*"),
-    client.from("reviews").select("id, course_id, user_id, workload, easiness, level, comment, created_at, is_anonymous, display_name").order("created_at", {ascending:false}),
-    client.from("imported_reviews").select("id, course_id, course_name, instructor, display_name, workload, easiness, level, comment, is_anonymous, source, imported_at").order("imported_at", {ascending:false})
+    client.from("reviews").select("id, course_id, user_id, workload, easiness, level, comment, created_at, is_anonymous, display_name, translations").order("created_at", {ascending:false}),
+    client.from("imported_reviews").select("id, course_id, course_name, instructor, display_name, workload, easiness, level, level_label, comment, is_anonymous, source, imported_at, translations").order("imported_at", {ascending:false}),
+    client.from("external_reviews_with_courses").select("review_id, perceived_level, level_label")
   ]);
   if (courseResult.error) console.error("Courses query failed", courseResult.error);
   if (reviewResult.error) console.error("Reviews query failed", reviewResult.error);
   if (importedResult.error) console.error("Imported reviews query failed", importedResult.error);
+  if (importedLevelResult.error) console.error("Imported Perceived Level query failed", importedLevelResult.error);
   if (reviewResult.error && importedResult.error) {
     $("reviewsStatus").textContent = tr("loadError");
     $("reviewCount").textContent = "";
@@ -298,7 +390,19 @@ async function init() {
   allCourses = courseResult.data || [];
   await loadLikes();
   const userReviews = (reviewResult.data || []).map(row => ({...row, workload: row.workload == null ? row.workload : 11 - Number(row.workload), source: null}));
-  const importedReviews = (importedResult.data || []).map(row => ({...row, workload: row.workload == null ? row.workload : 11 - Number(row.workload), created_at: row.imported_at, source: row.source || "external"}));
+  const importedLevelsById = new Map((importedLevelResult.data || []).map(row => [String(row.review_id), row]));
+  const importedReviews = (importedResult.data || []).map(row => {
+    const derivedLevel = importedLevelsById.get(String(row.id))?.perceived_level;
+    return {
+      ...row,
+      // Keep imported source text, but use the view's one-decimal value for display/filter data.
+      level: derivedLevel ?? row.level ?? null,
+      perceived_level: derivedLevel ?? row.level ?? null,
+      workload: row.workload == null ? row.workload : 11 - Number(row.workload),
+      created_at: row.imported_at,
+      source: row.source || "external"
+    };
+  });
   allReviews = [...userReviews, ...importedReviews].sort((a,b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
   if ($("reviewCategoryFilter")) populateCategories();
   clampRanges(); renderFeed();
@@ -330,3 +434,32 @@ $("resetReviewFilters").addEventListener("click", () => {
   currentReviewPage = 1; levelMin = 1; levelMax = 8; $("workloadMin").value = 1; $("workloadMax").value = 10; $("easinessMin").value = 1; $("easinessMax").value = 10; if ($("reviewCategoryFilter")) $("reviewCategoryFilter").value = ""; $("reviewSearchInput").value = ""; clampRanges(); renderFeed();
 });
 init().catch(error => { console.error("Review page initialization failed:", error); const status = $("reviewsStatus"); if (status) status.textContent = tr("loadError"); const count = $("reviewCount"); if (count) count.textContent = ""; });
+
+const translationCache = new Map();
+
+async function translateText(text, targetLang) {
+  if (!text || !text.trim()) return text;
+  
+  const apiTarget = targetLang === "zh-TW" ? "zh-CN" : (targetLang === "zh" ? "zh-CN" : "en");
+  const cacheKey = `${apiTarget}:${text}`;
+  
+  if (translationCache.has(cacheKey)) {
+    const res = translationCache.get(cacheKey);
+    return targetLang === "zh-TW" ? toTraditional(res) : res;
+  }
+
+  try {
+    const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${apiTarget}&dt=t&q=${encodeURIComponent(text)}`;
+    const response = await fetch(url);
+    const data = await response.json();
+    
+    const translated = data[0].map(item => item[0]).join("");
+    translationCache.set(cacheKey, translated);
+    if (data?.[2]) detectedSourceLanguageCache.set(text, data[2]);
+    
+    return targetLang === "zh-TW" ? toTraditional(translated) : translated;
+  } catch (err) {
+    console.warn("Translation failed, fallback to original:", err);
+    return text;
+  }
+}

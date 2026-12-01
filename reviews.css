@@ -242,3 +242,6 @@ body.language-preferences-open{overflow:hidden}
 .my-review-edit-course-title { display:block; margin-top:7px; color:#527b80; font-size:16px; font-weight:650; line-height:1.4; overflow-wrap:anywhere; }
 .my-review-card:has(.my-review-editor) { border-color:#b9d0c8; background:#fcfcf8; }
 .my-review-card:has(.my-review-editor) > strong { color:#2b6078; }
+
+/* Small source-language attribution for automatically translated comments. */
+.translation-note{display:block;margin-top:7px;color:#829196;font-size:11px;font-style:italic;line-height:1.35}

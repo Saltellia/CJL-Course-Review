@@ -76,7 +76,7 @@
         <aside class="filter-sidebar review-filter-panel" aria-label="Course filters" data-i18n-aria-label="courseFilters">
           <h2 data-i18n="filterTitle">筛选条件</h2>
           <div class="filter-group">
-            <h3 data-i18n="level">Level</h3>
+            <h3 data-i18n="syllabusLevel">Official Level</h3>
             <div class="level-chip-filter index-level-chip-filter" id="indexLevelChipFilter" aria-label="Level range" data-i18n-aria-label="levelRange">
               <button type="button" data-level="1" aria-pressed="true">1</button><button type="button" data-level="2" aria-pressed="true">2</button><button type="button" data-level="3" aria-pressed="true">3</button><button type="button" data-level="4" aria-pressed="true">4</button><button type="button" data-level="5" aria-pressed="true">5</button><button type="button" data-level="6" aria-pressed="true">6</button><button type="button" data-level="7" aria-pressed="true">7</button><button type="button" data-level="8" aria-pressed="true">8</button>
             </div>
@@ -131,7 +131,7 @@
         <div class="rating-grid">
           <div class="rating-box"><span class="rating-label" data-i18n="workload">Workload</span><strong id="detailWorkload">—</strong><span class="muted" data-i18n="workloadScale">1 = light · 10 = heavy</span></div>
           <div class="rating-box"><span class="rating-label" data-i18n="easiness">Easiness</span><strong id="detailEasiness">—</strong><span class="muted" data-i18n="easinessScale">1 = difficult · 10 = easy</span></div>
-          <div class="rating-box"><span class="rating-label" data-i18n="level">Level</span><strong id="detailPerceivedDifficulty">—</strong><span class="muted" data-i18n="difficultyScale">1 = very easy · 8 = extremely difficult</span></div>
+          <div class="rating-box"><span class="rating-label" data-i18n="perceivedLevel">Perceived Level</span><strong id="detailPerceivedDifficulty">—</strong><span class="muted" data-i18n="difficultyScale">1 = very easy · 8 = extremely difficult</span></div>
         </div>
         <h3 data-i18n="reviews">Reviews</h3>
         <div id="reviewList" class="review-list"></div>
@@ -148,11 +148,11 @@
           </div>
         <form id="reviewForm" class="review-form redesigned-form">
           <section class="level-picker">
-            <div class="level-heading"><strong><span data-i18n="level">Level</span></strong><span data-i18n="levelHint">Choose based on your experience · 1–8</span></div>
+            <div class="level-heading"><strong><span data-i18n="perceivedLevel">Perceived Level</span></strong><span data-i18n="levelHint">Choose based on your experience · 1–8</span></div>
             <div class="level-buttons" role="group" aria-label="Level rating" data-i18n-aria-label="levelRating">
               <button type="button" class="level-button" data-level="1">1</button><button type="button" class="level-button" data-level="2">2</button><button type="button" class="level-button" data-level="3">3</button><button type="button" class="level-button" data-level="4">4</button><button type="button" class="level-button active" data-level="5">5</button><button type="button" class="level-button" data-level="6">6</button><button type="button" class="level-button" data-level="7">7</button><button type="button" class="level-button" data-level="8">8</button>
             </div>
-            <select id="perceivedDifficultyInput" class="visually-hidden-select" required aria-label="Level"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
+            <select id="perceivedDifficultyInput" class="visually-hidden-select" required aria-label="Perceived Level" data-i18n-aria-label="perceivedLevel"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5" selected>5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option></select>
           </section>
           <div class="slider-rating-grid">
             <section class="slider-rating workload-tone">
