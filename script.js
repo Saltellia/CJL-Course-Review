@@ -346,7 +346,9 @@ function getVisibleCourses() {
     easiness: [Number($("easinessMinFilter").value), Number($("easinessMaxFilter").value)]
   };
   return courses.filter((course) => {
-    const matchesSearch = [course["Course Name"], course["Japanese course name"], course["Instructor"], course["Japanese instructor"]].some((value) => String(value ?? "").toLowerCase().includes(query));
+    const searchableFields = [course["Course Name"], course["Japanese course name"]];
+    if (currentUser) searchableFields.push(course["Instructor"], course["Japanese instructor"]);
+    const matchesSearch = searchableFields.some((value) => String(value ?? "").toLowerCase().includes(query));
     const matchesCategory = !selectedCategory || normalizeCategory(getCourseCategory(course)) === normalizeCategory(selectedCategory);
     if (!matchesSearch || !matchesCategory) return false;
 
@@ -419,7 +421,9 @@ function renderCourses() {
     const name = document.createElement("h3");
     name.textContent = courseNameFields(course).main;
     const instructor = document.createElement("p");
+    instructor.className = "course-card-instructor";
     instructor.textContent = `${t("instructor")}: ${instructorFields(course).main}`;
+    instructor.classList.toggle("hidden", !currentUser);
     const courseReviews = getCourseReviews(course);
     const ratings = document.createElement("div");
     ratings.className = "course-card-ratings";
@@ -495,14 +499,17 @@ function renderCourseDetails() {
   $("detailCourseNameSecondary").classList.toggle("hidden", !nameFields.secondary);
   const instructorLine = $("detailInstructor");
   instructorLine.replaceChildren();
-  const instructorLabel = document.createElement("span");
-  instructorLabel.textContent = `${t("instructor")}: ${instructorNameFields.main}`;
-  instructorLine.appendChild(instructorLabel);
-  if (instructorNameFields.secondary) {
-    const secondaryInstructor = document.createElement("span");
-    secondaryInstructor.className = "instructor-secondary-name";
-    secondaryInstructor.textContent = instructorNameFields.secondary;
-    instructorLine.appendChild(secondaryInstructor);
+  instructorLine.classList.toggle("hidden", !currentUser);
+  if (currentUser) {
+    const instructorLabel = document.createElement("span");
+    instructorLabel.textContent = `${t("instructor")}: ${instructorNameFields.main}`;
+    instructorLine.appendChild(instructorLabel);
+    if (instructorNameFields.secondary) {
+      const secondaryInstructor = document.createElement("span");
+      secondaryInstructor.className = "instructor-secondary-name";
+      secondaryInstructor.textContent = instructorNameFields.secondary;
+      instructorLine.appendChild(secondaryInstructor);
+    }
   }
   const courseReviews = getCourseReviews(currentCourse);
   $("detailWorkload").textContent = average(courseReviews, "workload") ?? "—";
@@ -589,6 +596,7 @@ function updateAuthUI() {
   $("profileButton").classList.toggle("hidden", !signedIn);
   $("loginOpenButton").classList.toggle("hidden", signedIn);
   if (signedIn) closeLoginModal();
+  renderCourses();
   if (currentCourse) renderCourseDetails();
 }
 
